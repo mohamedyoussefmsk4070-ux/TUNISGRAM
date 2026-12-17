@@ -1,0 +1,6 @@
+{
+  "name": "TunisGram",
+  "description": "A Tunis-inspired social photo and story sharing app for exploring and sharing moments across Sidi Bou Said, the Medina, Carthage, and La Marsa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

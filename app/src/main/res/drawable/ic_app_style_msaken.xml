@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Msaken Sahel Olive & Golden Sunset Rounded Background -->
+    <path
+        android:pathData="M24,6 L84,6 C93.94,6 102,14.06 102,24 L102,84 C102,93.94 93.94,102 84,102 L24,102 C14.06,102 6,93.94 6,84 L6,24 C6,14.06 14.06,6 24,6 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="10"
+                android:startY="10"
+                android:endX="98"
+                android:endY="98"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#154D34" />
+                <item android:offset="0.52" android:color="#2E7D4F" />
+                <item android:offset="1.0" android:color="#D98B26" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Terracotta Sunset Glow -->
+    <path
+        android:fillColor="#44C84B2F"
+        android:pathData="M54,10 A44,44 0 1,1 53.99,10 Z" />
+
+    <!-- Instagram-Inspired Outer Camera Frame in Warm Ivory Gold -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFF7E6"
+        android:strokeWidth="5.2"
+        android:pathData="M34,24 L74,24 C79.52,24 84,28.48 84,34 L84,74 C84,79.52 79.52,84 74,84 L34,84 C28.48,84 24,79.52 24,74 L24,34 C24,28.48 28.48,24 34,24 Z" />
+
+    <!-- Top-Right Golden Flash Dot -->
+    <path
+        android:fillColor="#FFD466"
+        android:pathData="M71.5,33.5 A3.5,3.5 0 1,1 71.49,33.5 Z" />
+
+    <!-- Central Tunisian Arch & Camera Lens -->
+    <path
+        android:fillColor="#26000000"
+        android:strokeColor="#FFF7E6"
+        android:strokeWidth="4.6"
+        android:pathData="M54,38 A16,16 0 1,1 53.99,38 Z" />
+
+    <!-- Inner Golden Sun / Sahel Crescent Highlight -->
+    <path
+        android:fillColor="#FFD466"
+        android:pathData="M54,45 A9,9 0 1,0 59.5,61 A7.2,7.2 0 1,1 54,45 Z" />
+
+    <!-- Msaken Twin Olive Leaves Emblem at Bottom Center -->
+    <path
+        android:fillColor="#B7E89C"
+        android:pathData="M54,77 C48,74 41,75 37,79 C42,81 49,81 54,77 Z" />
+    <path
+        android:fillColor="#FFD466"
+        android:pathData="M54,77 C60,74 67,75 71,79 C66,81 59,81 54,77 Z" />
+    <path
+        android:fillColor="#FFF7E6"
+        android:pathData="M54,73 A2.4,2.4 0 1,1 53.99,73 Z" />
+</vector>

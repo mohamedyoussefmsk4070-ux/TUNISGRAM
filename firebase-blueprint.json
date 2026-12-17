@@ -1,0 +1,439 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated TunisGram creator profile with handle, bio, and favorite Tunis neighborhood.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "username": {
+          "type": "string",
+          "description": "Public handle without leading @ symbol (2-30 chars)."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown on profile and posts (1-60 chars)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short biography text (0-200 chars)."
+        },
+        "neighborhood": {
+          "type": "string",
+          "description": "Home Tunis neighborhood tag (0-50 chars)."
+        },
+        "avatarPreset": {
+          "type": "string",
+          "description": "Selected visual preset key for the profile avatar (0-40 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on each update."
+        }
+      },
+      "required": ["userId", "username", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPost": {
+      "title": "UserPost",
+      "description": "A Tunis photo post created by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this post."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Creator handle snapshot (2-30 chars)."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Creator display name snapshot (1-60 chars)."
+        },
+        "location": {
+          "type": "string",
+          "description": "Specific Tunis location label (1-80 chars)."
+        },
+        "neighborhoodTag": {
+          "type": "string",
+          "description": "Neighborhood filter tag (1-40 chars)."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Post caption and hashtags (0-500 chars)."
+        },
+        "imagePreset": {
+          "type": "string",
+          "description": "Bundled Tunis scene key or custom photo indicator (1-40 chars)."
+        },
+        "localImagePath": {
+          "type": "string",
+          "description": "Optional app-local path for Photo Picker selected image (0-300 chars)."
+        },
+        "filterName": {
+          "type": "string",
+          "description": "Color grading filter preset name (1-30 chars)."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total likes counter (0-1000000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "userId",
+        "authorHandle",
+        "authorName",
+        "location",
+        "neighborhoodTag",
+        "caption",
+        "imagePreset",
+        "filterName",
+        "likesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostInteraction": {
+      "title": "PostInteraction",
+      "description": "Per-user like and bookmark state for a feed or user post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this interaction."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Target post identifier matching the document ID."
+        },
+        "liked": {
+          "type": "boolean",
+          "description": "Whether the user has liked the post."
+        },
+        "saved": {
+          "type": "boolean",
+          "description": "Whether the user has bookmarked the post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["userId", "postId", "liked", "saved", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment authored by the authenticated user on a TunisGram post.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this comment."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Target post identifier (1-128 chars)."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Commenter handle (2-30 chars)."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Commenter display name (1-60 chars)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Comment body text (1-300 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": ["userId", "postId", "authorHandle", "authorName", "text", "createdAt"]
+    },
+    "UserStory": {
+      "title": "UserStory",
+      "description": "Visual story shared by the authenticated user from a Tunis location.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this story."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Story creator handle (2-30 chars)."
+        },
+        "location": {
+          "type": "string",
+          "description": "Tunis location sticker text (1-80 chars)."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Short story caption overlay (0-160 chars)."
+        },
+        "imagePreset": {
+          "type": "string",
+          "description": "Bundled Tunis scene key or custom photo indicator (1-40 chars)."
+        },
+        "localImagePath": {
+          "type": "string",
+          "description": "Optional app-local path for Photo Picker selected image (0-300 chars)."
+        },
+        "filterName": {
+          "type": "string",
+          "description": "Color grading filter preset name (1-30 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": ["userId", "authorHandle", "location", "caption", "imagePreset", "filterName", "createdAt"]
+    },
+    "UserMembership": {
+      "title": "UserMembership",
+      "description": "Account verification badge and subscription plan status owned strictly by userId.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this membership."
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["FREE", "MONTHLY", "ANNUAL"],
+          "description": "Active subscription tier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["INACTIVE", "ACTIVE", "CANCELLED"],
+          "description": "Subscription status."
+        },
+        "category": {
+          "type": "string",
+          "description": "Verification category (1-40 chars)."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Verified display name submitted for verification (1-60 chars)."
+        },
+        "city": {
+          "type": "string",
+          "description": "Tunisian city or governorate (1-50 chars)."
+        },
+        "priceTnd": {
+          "type": "string",
+          "description": "Display price string in Tunisian Dinars (1-30 chars)."
+        },
+        "verifiedBadge": {
+          "type": "boolean",
+          "description": "True only when status is ACTIVE and plan is MONTHLY or ANNUAL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "userId",
+        "plan",
+        "status",
+        "category",
+        "fullName",
+        "city",
+        "priceTnd",
+        "verifiedBadge",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserReel": {
+      "title": "UserReel",
+      "description": "Short-form vertical Reel created by the authenticated user with audio track, filter, and optional local video or photo.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this reel."
+        },
+        "authorHandle": {
+          "type": "string",
+          "description": "Creator handle snapshot (2-30 chars)."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Creator display name snapshot (1-60 chars)."
+        },
+        "location": {
+          "type": "string",
+          "description": "Specific Tunisian location label (1-80 chars)."
+        },
+        "neighborhoodTag": {
+          "type": "string",
+          "description": "Neighborhood or city tag (1-40 chars)."
+        },
+        "caption": {
+          "type": "string",
+          "description": "Reel caption and hashtags (0-300 chars)."
+        },
+        "audioTitle": {
+          "type": "string",
+          "description": "Selected Tunisian audio track label (1-80 chars)."
+        },
+        "imagePreset": {
+          "type": "string",
+          "description": "Bundled scene preset key or custom indicator (1-40 chars)."
+        },
+        "localMediaPath": {
+          "type": "string",
+          "description": "Optional app-local path for Photo Picker selected video or image (0-300 chars)."
+        },
+        "isVideo": {
+          "type": "boolean",
+          "description": "Whether the local media path points to a video clip."
+        },
+        "filterName": {
+          "type": "string",
+          "description": "Color grading filter preset name (1-30 chars)."
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Reel duration in seconds (5-90)."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total likes counter (0-1000000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": [
+        "userId",
+        "authorHandle",
+        "authorName",
+        "location",
+        "neighborhoodTag",
+        "caption",
+        "audioTitle",
+        "imagePreset",
+        "isVideo",
+        "filterName",
+        "durationSec",
+        "likesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Cloud-synced Instagram-style direct message sent by the authenticated user to a contact.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this message."
+        },
+        "recipientHandle": {
+          "type": "string",
+          "description": "Recipient handle without leading @ (2-30 chars)."
+        },
+        "recipientName": {
+          "type": "string",
+          "description": "Recipient display name (1-60 chars)."
+        },
+        "senderHandle": {
+          "type": "string",
+          "description": "Sender handle snapshot (2-30 chars)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text (1-500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": ["userId", "recipientHandle", "recipientName", "senderHandle", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated profile document owned strictly by userId."
+    },
+    "/users/{userId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/UserPost" },
+      "description": "Cloud-synced photo posts authored by userId."
+    },
+    "/users/{userId}/interactions/{postId}": {
+      "schema": { "$ref": "#/entities/PostInteraction" },
+      "description": "Cloud-synced likes and saved bookmarks for userId."
+    },
+    "/users/{userId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Cloud-synced comments authored by userId."
+    },
+    "/users/{userId}/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/UserStory" },
+      "description": "Cloud-synced Tunis photo stories authored by userId."
+    },
+    "/users/{userId}/membership/{docId}": {
+      "schema": { "$ref": "#/entities/UserMembership" },
+      "description": "Cloud-synced account verification and subscription membership for userId."
+    },
+    "/users/{userId}/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/UserReel" },
+      "description": "Cloud-synced short-form vertical Reels authored by userId."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Cloud-synced direct messages authored by userId."
+    }
+  }
+}
